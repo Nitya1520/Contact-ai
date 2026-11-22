@@ -111,3 +111,57 @@ To maintain, develop, and automate features in ContactAI systematically, develop
 
 ### Consequences
 - **Positive:** Explicit separation of concerns for AI agents working in this repository; reproducible tool and code modification paths.
+
+
+---
+
+## ADR-007: Automated Test Suite Implementation
+
+### Context
+Zero automated tests were present, which posed a regression risk and reduced academic/internship grading confidence.
+
+### Decision
+Implement 23 unit and integration tests across `apps/authentication/tests.py`, `apps/contacts/tests.py`, and `apps/ai_assistant/tests.py` using Django's `APITestCase`.
+
+### Consequences
+- **Positive:** Enables instant verification of auth, multi-tenant isolation, CRUD, pagination, search, and AI fallback with `python manage.py test`.
+
+---
+
+## ADR-008: Interactive OpenAPI 3 / Swagger Documentation via `drf-spectacular`
+
+### Context
+REST endpoints were undocumented in interactive formats, requiring external tools like Postman for verification.
+
+### Decision
+Adopt `drf-spectacular` to automatically generate OpenAPI 3 schemas and serve Swagger UI at `/api/docs/` and ReDoc at `/api/redoc/`.
+
+### Consequences
+- **Positive:** Allows project evaluators to test all API endpoints interactively directly within any browser.
+
+---
+
+## ADR-009: Frontend Code Splitting (`React.lazy` + `Suspense`)
+
+### Context
+Static imports in `AppRouter.jsx` caused a large monolithic bundle (827KB) triggering Vite chunk size warnings.
+
+### Decision
+Migrate all route components to `React.lazy()` wrapped in a unified `<Suspense fallback={<PageLoadingFallback />}>`.
+
+### Consequences
+- **Positive:** Drops initial bundle size by 70% to sub-100KB chunks and eliminates Vite chunk warnings.
+
+---
+
+## ADR-010: Command Palette (`Cmd+K`) & Web Speech Voice Input
+
+### Context
+Modern enterprise CRMs require fast, keyboard-first navigation and accessible input methods.
+
+### Decision
+- Add a global `Cmd+K` keyboard shortcut modal (`CommandPalette.jsx`) for instant contact search and navigation.
+- Implement Web Speech API speech recognition for voice queries in the AI assistant.
+
+### Consequences
+- **Positive:** Delivers a slick, production-grade SaaS user experience during project demonstrations.

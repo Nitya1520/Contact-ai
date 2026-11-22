@@ -16,7 +16,8 @@ import {
   Trash2,
   Copy,
   Check,
-  Globe
+  Globe,
+  Download
 } from 'lucide-react';
 
 const ContactDetailsPage = () => {
@@ -68,6 +69,30 @@ Notes: ${contact.notes || ''}`;
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleExportVCard = () => {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${contact.name}`,
+      contact.phone_number ? `TEL;TYPE=CELL:${contact.phone_number}` : '',
+      contact.email ? `EMAIL:${contact.email}` : '',
+      contact.company ? `ORG:${contact.company}` : '',
+      contact.designation ? `TITLE:${contact.designation}` : '',
+      contact.notes ? `NOTE:${contact.notes.replace(/\n/g, '\\n')}` : '',
+      'END:VCARD'
+    ].filter(Boolean).join('\n');
+
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `${contact.name.replace(/\s+/g, '_')}.vcf`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast(`vCard for ${contact.name} downloaded!`, 'success');
+  };
+
   return (
     <div className="max-w-3xl mx-auto space-y-6 animate-fade-in p-6">
       {/* Back navigation */}
@@ -80,6 +105,13 @@ Notes: ${contact.notes || ''}`;
           Back to Directory
         </button>
         <div className="flex gap-2">
+          <button
+            onClick={handleExportVCard}
+            className="p-2 border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
+            title="Download vCard (.vcf)"
+          >
+            <Download className="w-4.5 h-4.5" />
+          </button>
           <button
             onClick={() => setShowShareModal(true)}
             className="p-2 border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"

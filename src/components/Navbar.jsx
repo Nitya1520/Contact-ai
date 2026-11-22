@@ -64,19 +64,30 @@ const Navbar = ({ onOpenSidebar }) => {
           <Menu className="w-5 h-5" />
         </button>
 
-        {/* Global Search Bar */}
-        <form onSubmit={handleSearchSubmit} className="hidden sm:flex relative max-w-xs w-full">
+        {/* Global Search Bar with Cmd+K Trigger */}
+        <div className="hidden sm:flex relative max-w-xs w-full items-center">
           <input
             type="text"
-            placeholder="Quick search contacts..."
+            placeholder="Search or press Cmd+K..."
             value={searchVal}
             onChange={(e) => setSearchVal(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 border border-slate-200 dark:border-slate-800/80 rounded-xl bg-slate-100/60 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 dark:focus:ring-brand-400/50 focus:border-transparent text-slate-800 dark:text-slate-100 placeholder-slate-400"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleSearchSubmit(e);
+            }}
+            className="w-full pl-9 pr-14 py-1.5 border border-slate-200 dark:border-slate-800/80 rounded-xl bg-slate-100/60 dark:bg-slate-900/60 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 dark:focus:ring-brand-400/50 focus:border-transparent text-slate-800 dark:text-slate-100 placeholder-slate-400"
           />
-          <button type="submit" className="absolute left-3 inset-y-0 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <button onClick={handleSearchSubmit} className="absolute left-3 inset-y-0 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <Search className="w-4 h-4" />
           </button>
-        </form>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
+            className="absolute right-2 px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono text-slate-500 dark:text-slate-400 border border-slate-300/40 dark:border-slate-700/50 hover:bg-slate-300/60 transition-colors cursor-pointer"
+            title="Open Command Palette"
+          >
+            ⌘K
+          </button>
+        </div>
       </div>
 
       {/* Right Section: Toggles, Alerts, Avatar */}
