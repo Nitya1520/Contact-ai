@@ -52,40 +52,38 @@ Before launching ContactAI, ensure your local development environment has:
 
 ---
 
-## 3. Quickstart: Launching the Application in 2 Minutes
+## 3. Quickstart: Launching the Application in 1 Command
 
-ContactAI requires zero cloud provisioning and zero external services to run.
+ContactAI can be launched entirely with a single npm command that concurrently boots both the Django REST backend and the React Vite frontend:
 
-### Step 3.1: Start the Django Backend Server
-Open a terminal in the project root:
+### The 1-Command All-in-One Launcher:
+From the project root directory:
 
 ```bash
-cd "/Users/nitya/Desktop/gen ai app/backend"
-
-# Activate the local virtual environment
-source .venv/bin/activate
-
-# (Optional) Verify database migrations are applied
-python manage.py migrate
-
-# Launch the backend development server
-python manage.py runserver
+npm start
 ```
+*(or `npm run dev:all`)*
 
-> [!NOTE]
-> The backend server will start at `http://127.0.0.1:8000/`.  
-> API Health Check: `http://127.0.0.1:8000/api/`  
-> Interactive Swagger UI: `http://127.0.0.1:8000/api/docs/`
+This automated runner:
+1. Detects your local Python virtual environment (`.venv` or `venv` on macOS, Linux, or Windows).
+2. Spawns Django REST Framework on `http://localhost:8000`.
+3. Spawns Vite React 19 on `http://localhost:5173`.
+4. Streams unified, color-coded logs (`[Django]` in cyan, `[Vite]` in green).
+5. Handles `Ctrl+C` with graceful shutdown, ensuring no orphan server processes remain on either port.
 
 ---
 
-### Step 3.2: Start the React Frontend Application
-Open a second terminal in the project root:
+### Alternative: Running Backend and Frontend in Separate Terminals
 
+#### Terminal 1 (Django Backend):
 ```bash
-cd "/Users/nitya/Desktop/gen ai app"
+cd backend
+source .venv/bin/activate
+python manage.py runserver
+```
 
-# Launch Vite development server
+#### Terminal 2 (React Frontend):
+```bash
 npm run dev
 ```
 
