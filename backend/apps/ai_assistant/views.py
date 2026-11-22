@@ -131,8 +131,8 @@ class AIChatView(APIView):
 
             tag = filters.get('tag')
             if tag:
-                # Query inside JSON list
-                queryset = queryset.filter(tags__contains=tag)
+                # Query inside JSON list (cross-database compatible)
+                queryset = queryset.filter(tags__icontains=tag)
 
             contacts_list = list(queryset[:10])  # limit results in chat bubble to top 10
             
