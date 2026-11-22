@@ -1,0 +1,42 @@
+{
+  "name": "contactai-gen-ai-crm",
+  "version": "1.2.0",
+  "description": "Privacy-first, local-native Intelligent Relationship Management (CRM) platform with dual-engine AI and zero-cloud architecture",
+  "skills": [
+    {
+      "name": "crm-contact-ops",
+      "path": ".claude/skills/crm-contact-ops/SKILL.md",
+      "description": "Operations and workflows for managing contacts, tags, search queries, vCard export, and CRM insights"
+    },
+    {
+      "name": "gemini-intent-parser",
+      "path": ".claude/skills/gemini-intent-parser/SKILL.md",
+      "description": "Integration and prompt engineering for Gemini 1.5 Flash natural language query parsing and offline heuristic fallbacks"
+    },
+    {
+      "name": "django-backend-dev",
+      "path": ".claude/skills/django-backend-dev/SKILL.md",
+      "description": "Django REST Framework backend operations, SQLite3/PostgreSQL migrations, SimpleJWT auth, and serializers"
+    },
+    {
+      "name": "react-frontend-dev",
+      "path": ".claude/skills/react-frontend-dev/SKILL.md",
+      "description": "React 19, Tailwind CSS v4, Vite 8, Cmd+K command palette, Web Speech API dictation, and Recharts"
+    },
+    {
+      "name": "test-and-qa-automation",
+      "path": ".claude/skills/test-and-qa-automation/SKILL.md",
+      "description": "Automated regression testing (23/23 tests pass), Vite bundle verification, and ESLint code standards"
+    },
+    {
+      "name": "local-env-management",
+      "path": ".claude/skills/local-env-management/SKILL.md",
+      "description": "Zero-cloud local environment setup, virtualenv discovery, npm start concurrent runner, and .env configuration"
+    },
+    {
+      "name": "openapi-swagger-ops",
+      "path": ".claude/skills/openapi-swagger-ops/SKILL.md",
+      "description": "Interactive OpenAPI 3 / Swagger documentation at /api/docs/ and schema endpoints using drf-spectacular"
+    }
+  ]
+}
