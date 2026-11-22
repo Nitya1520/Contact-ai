@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
-import { Bell, Sun, Moon, Menu, Search, User, Settings, LogOut, ChevronDown } from 'lucide-react';
+import { Bell, Sun, Moon, Menu, Search, User, Settings, LogOut, ChevronDown, CheckCheck } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 
 const Navbar = ({ onOpenSidebar }) => {
@@ -45,13 +45,23 @@ const Navbar = ({ onOpenSidebar }) => {
     navigate('/login');
   };
 
-  const mockNotifications = [
+  const [notifications, setNotifications] = useState([
     { id: 1, title: 'Weekly Report Available', desc: 'Your contact growth analytics are ready.', time: '2h ago', unread: true },
     { id: 2, title: 'AI Assistant update', desc: 'New NLP prompts are now supported!', time: '1d ago', unread: false },
     { id: 3, title: 'Security Check Pass', desc: 'No suspicious logins detected.', time: '3d ago', unread: false }
-  ];
+  ]);
 
-  const unreadCount = mockNotifications.filter(n => n.unread).length;
+  const unreadCount = notifications.filter(n => n.unread).length;
+
+  const handleMarkAllAsRead = (e) => {
+    e.stopPropagation();
+    setNotifications(prev => prev.map(n => ({ ...n, unread: false })));
+    showToast('All notifications marked as read', 'success');
+  };
+
+  const handleToggleRead = (id) => {
+    setNotifications(prev => prev.map(n => n.id === id ? { ...n, unread: !n.unread } : n));
+  };
 
   return (
     <header className="sticky top-0 z-30 w-full glass-panel border-b border-slate-200/50 dark:border-slate-800/30 px-4 sm:px-6 py-3 flex items-center justify-between">
@@ -116,18 +126,49 @@ const Navbar = ({ onOpenSidebar }) => {
           {showNotifications && (
             <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4 animate-slide-up z-40">
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">Notifications</h4>
-                <span className="text-xs bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-400 px-2 py-0.5 rounded-full font-medium">
-                  {unreadCount} New
-                </span>
+                <div className="flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">Notifications</h4>
+                  {unreadCount > 0 ? (
+                    <span className="text-[11px] bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 px-2 py-0.5 rounded-full font-semibold">
+                      {unreadCount} New
+                    </span>
+                  ) : (
+                    <span className="text-[11px] bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-0.5 rounded-full font-semibold">
+                      All read
+                    </span>
+                  )}
+                </div>
+                {unreadCount > 0 && (
+                  <button
+                    onClick={handleMarkAllAsRead}
+                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline flex items-center gap-1 transition-colors cursor-pointer"
+                    title="Mark all notifications as read"
+                  >
+                    <CheckCheck className="w-3.5 h-3.5" />
+                    <span>Mark all as read</span>
+                  </button>
+                )}
               </div>
-              <div className="space-y-3 max-h-60 overflow-y-auto">
-                {mockNotifications.map((n) => (
-                  <div key={n.id} className="text-left group cursor-pointer">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-200 flex justify-between">
-                      {n.title}
+              <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                {notifications.map((n) => (
+                  <div
+                    key={n.id}
+                    onClick={() => handleToggleRead(n.id)}
+                    className={`p-2.5 rounded-xl transition-all cursor-pointer text-left ${
+                      n.unread
+                        ? 'bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 hover:bg-indigo-50/70'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/40 border border-transparent'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-semibold text-slate-900 dark:text-slate-200 flex items-center gap-1.5">
+                        {n.unread && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                        )}
+                        {n.title}
+                      </p>
                       <span className="text-[10px] text-slate-400 font-normal">{n.time}</span>
-                    </p>
+                    </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">{n.desc}</p>
                   </div>
                 ))}
