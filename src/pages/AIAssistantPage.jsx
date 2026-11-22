@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useToast } from '../context/ToastContext';
 import aiService from '../services/aiService';
 import ChatMessage from '../components/ChatMessage';
-import { MessageSquare, Sparkles, Send, Trash2, ArrowRight, UserPlus, CornerDownLeft, Terminal, RefreshCw } from 'lucide-react';
+import { MessageSquare, Sparkles, Send, Trash2, ArrowRight, UserPlus, CornerDownLeft, Terminal, RefreshCw, Mic } from 'lucide-react';
 
 const AIAssistantPage = () => {
   const { showToast } = useToast();
@@ -15,8 +15,41 @@ const AIAssistantPage = () => {
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
+  const [isListening, setIsListening] = useState(false);
   
   const scrollRef = useRef();
+
+  const handleVoiceInput = () => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      showToast('Voice dictation is not supported by your browser.', 'warning');
+      return;
+    }
+    if (isListening) return;
+
+    try {
+      const recognition = new SpeechRec();
+      recognition.lang = 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+        showToast('Listening... Speak your query', 'info');
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        setPrompt(transcript);
+        showToast(`Transcribed: "${transcript}"`, 'success');
+      };
+      recognition.onerror = () => setIsListening(false);
+      recognition.onend = () => setIsListening(false);
+
+      recognition.start();
+    } catch {
+      setIsListening(false);
+    }
+  };
 
   // Load chat session lists from backend on mount
   const loadHistory = useCallback(async (selectFirst = false) => {
@@ -214,7 +247,7 @@ const AIAssistantPage = () => {
         {/* Console helper */}
         <div className="p-3 bg-slate-950 text-emerald-400 font-mono text-[10px] rounded-xl flex items-center gap-2 border border-slate-800 shadow-inner flex-shrink-0">
           <Terminal className="w-3.5 h-3.5 text-emerald-500" />
-          <span>Gemini 2.5 Flash active</span>
+          <span>Gemini 1.5 Flash / Local NLP</span>
         </div>
       </aside>
 
@@ -289,25 +322,39 @@ const AIAssistantPage = () => {
             </div>
           )}
 
-          {/* Form input */}
+          {/* Form input with Voice Dictation */}
           <form onSubmit={(e) => handleSendMessage(e)} className="relative flex items-center">
             <input
               type="text"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              placeholder="Ask AI to query contacts... (e.g. 'Who works at Infosys?')"
-              className="w-full pl-4 pr-12 py-3 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white/70 dark:bg-slate-950/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-inner transition-all"
+              placeholder="Ask AI to query contacts... (or click microphone to speak)"
+              className="w-full pl-4 pr-24 py-3 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white/70 dark:bg-slate-950/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-inner transition-all"
             />
-            <button
-              type="submit"
-              disabled={!prompt.trim() || isTyping}
-              className="absolute right-2 p-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-50 text-white rounded-xl shadow-md transition-colors cursor-pointer"
-            >
-              <Send className="w-4 h-4" />
-            </button>
+            <div className="absolute right-2 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleVoiceInput}
+                className={`p-2 rounded-xl transition-all cursor-pointer ${
+                  isListening
+                    ? 'bg-rose-500 text-white animate-pulse'
+                    : 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+                title="Voice Dictation (Speech-to-Text)"
+              >
+                <Mic className="w-4 h-4" />
+              </button>
+              <button
+                type="submit"
+                disabled={!prompt.trim() || isTyping}
+                className="p-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-50 text-white rounded-xl shadow-md transition-colors cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </div>
           </form>
           <div className="flex justify-between items-center mt-2 px-1 text-[10px] text-slate-400">
-            <span>Conversations are persisted in PostgreSQL.</span>
+            <span>Local-first AI Assistant with resilient mock NLP fallback.</span>
             <span className="hidden sm:inline">Press Enter <CornerDownLeft className="w-2.5 h-2.5 inline align-middle" /> to submit</span>
           </div>
         </div>

@@ -4,6 +4,8 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers
 from apps.users.models import User
 from apps.users.serializers import UserSerializer
 from .serializers import RegisterSerializer, ChangePasswordSerializer
@@ -38,6 +40,7 @@ class ProfileView(generics.RetrieveUpdateAPIView):
 class ChangePasswordView(APIView):
     permission_classes = (IsAuthenticated,)
 
+    @extend_schema(request=ChangePasswordSerializer, responses={200: inline_serializer(name='ChangePasswordResponse', fields={'message': serializers.CharField()})})
     def post(self, request):
         serializer = ChangePasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -55,6 +58,7 @@ class ChangePasswordView(APIView):
 class LogoutView(APIView):
     permission_classes = (IsAuthenticated,)
 
+    @extend_schema(request=inline_serializer(name='LogoutRequest', fields={'refresh': serializers.CharField()}), responses={205: inline_serializer(name='LogoutResponse', fields={'message': serializers.CharField()})})
     def post(self, request):
         try:
             refresh_token = request.data["refresh"]
