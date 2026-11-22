@@ -163,7 +163,7 @@ const ContactsListPage = () => {
 
   // CSV Exporter (All, Filtered, or Selected)
   const handleExportCSV = async (mode = 'all') => {
-    let contactsToExport = [];
+    let contactsToExport;
 
     try {
       if (mode === 'selected') {

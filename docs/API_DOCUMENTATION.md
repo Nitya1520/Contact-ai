@@ -101,7 +101,7 @@ All contacts endpoints require the header: `Authorization: Bearer <access_token>
 Header: `Authorization: Bearer <access_token>`.
 
 ### Process NLP Query / Chat
-- **URL**: `/api/chat/message/`
+- **URL**: `/api/chat/`
 - **Method**: `POST`
 - **Payload**:
   ```json
@@ -113,10 +113,12 @@ Header: `Authorization: Bearer <access_token>`.
 - **Response**:
   ```json
   {
-    "reply": "Here are the managers at Infosys matching your search.",
-    "filters": {
-      "designation": "manager",
-      "company": "Infosys"
+    "session_id": 1,
+    "session_title": "Show all managers at Infosys",
+    "message": {
+      "id": 1,
+      "role": "ai",
+      "content": "I found 1 matching contact(s)..."
     },
     "contacts": [...]
   }

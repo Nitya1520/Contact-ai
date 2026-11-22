@@ -44,8 +44,8 @@ class ContactViewSet(viewsets.ModelViewSet):
 
         tag = self.request.query_params.get('tag', None)
         if tag:
-            # Query in JSONField list of tags
-            queryset = queryset.filter(tags__contains=tag)
+            # Query in JSONField list of tags (cross-database compatible)
+            queryset = queryset.filter(tags__icontains=tag)
 
         # Sorting parameters
         ordering = self.request.query_params.get('ordering', None)
@@ -62,7 +62,7 @@ class ContactViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
-    @action(detail=False, methods=['post'], url_path='insights')
+    @action(detail=False, methods=['get', 'post'], url_path='insights')
     def get_insights(self, request):
         contacts = self.get_queryset()
         
