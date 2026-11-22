@@ -1,0 +1,32 @@
+{
+  "name": "contactai-gen-ai-crm",
+  "version": "1.0.0",
+  "description": "Local-first Gen AI powered Contact Management & CRM application",
+  "skills": [
+    {
+      "name": "crm-contact-ops",
+      "path": ".claw/skills/crm-contact-ops/SKILL.md",
+      "description": "Operations and workflows for managing contacts, tags, search queries, and CRM insights"
+    },
+    {
+      "name": "gemini-intent-parser",
+      "path": ".claw/skills/gemini-intent-parser/SKILL.md",
+      "description": "Integration and prompt engineering for Gemini 2.5 Flash natural language query parsing and mock fallbacks"
+    },
+    {
+      "name": "django-backend-dev",
+      "path": ".claw/skills/django-backend-dev/SKILL.md",
+      "description": "Django REST Framework backend operations, SQLite3/PostgreSQL migrations, JWT auth, and serializers"
+    },
+    {
+      "name": "react-frontend-dev",
+      "path": ".claw/skills/react-frontend-dev/SKILL.md",
+      "description": "React 19, Tailwind CSS v4, Vite development patterns, Recharts, and Axios API service patterns"
+    },
+    {
+      "name": "local-env-management",
+      "path": ".claw/skills/local-env-management/SKILL.md",
+      "description": "Zero-cloud local environment setup, virtualenv management, node dependencies, and .env configuration"
+    }
+  ]
+}
