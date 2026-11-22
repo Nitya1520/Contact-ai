@@ -38,9 +38,30 @@ class ChatMessageListView(ListAPIView):
             return ChatMessage.objects.none()
         return ChatMessage.objects.filter(session=session)
 
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers
+
 class AIChatView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(
+        request=inline_serializer(
+            name='AIChatRequest',
+            fields={
+                'message': serializers.CharField(help_text='Natural language contact query or chat prompt'),
+                'session_id': serializers.IntegerField(required=False, allow_null=True, help_text='Optional chat session ID'),
+            }
+        ),
+        responses={200: inline_serializer(
+            name='AIChatResponse',
+            fields={
+                'session_id': serializers.IntegerField(),
+                'session_title': serializers.CharField(),
+                'message': ChatMessageSerializer(),
+                'contacts': ContactSerializer(many=True),
+            }
+        )}
+    )
     def post(self, request):
         user = request.user
         session_id = request.data.get('session_id')
