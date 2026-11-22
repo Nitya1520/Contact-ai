@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, User } from 'lucide-react';
 import ContactResultCard from './ContactResultCard';
+import MarkdownRenderer from './MarkdownRenderer';
 
 const ChatMessage = ({ message }) => {
   const isAi = message.sender === 'ai';
@@ -31,7 +32,7 @@ const ChatMessage = ({ message }) => {
               <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 typing-dot" />
             </div>
           ) : (
-            <div className="whitespace-pre-wrap">{message.text}</div>
+            <MarkdownRenderer content={message.text} />
           )}
         </div>
 

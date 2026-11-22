@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useContacts } from '../context/ContactContext';
-import { useToast } from '../context/ToastContext';
+import MarkdownRenderer from '../components/MarkdownRenderer';
 import {
   Users,
   UserPlus,
@@ -14,8 +14,7 @@ import {
   Clock,
   Briefcase,
   Sparkles,
-  RefreshCw,
-  Building
+  RefreshCw
 } from 'lucide-react';
 import {
   AreaChart,
@@ -34,7 +33,6 @@ import {
 
 const Dashboard = () => {
   const { contacts, activities, refreshContacts, getInsights } = useContacts();
-  const { showToast } = useToast();
   const [insightsText, setInsightsText] = useState('Generating dynamic AI insights from database...');
   const [loadingInsights, setLoadingInsights] = useState(false);
 
@@ -157,14 +155,14 @@ const Dashboard = () => {
           <Sparkles className="w-5 h-5 text-indigo-500 animate-float" />
           <h3 className="text-base font-extrabold text-slate-800 dark:text-white">AI Assistant Insights</h3>
         </div>
-        <div className="prose prose-sm dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-wrap">
+        <div className="max-w-none text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           {loadingInsights ? (
             <div className="flex items-center gap-2 py-4">
               <RefreshCw className="w-4 h-4 animate-spin text-indigo-500" />
               <span>Analyzing contacts database and synthesizing dashboard summary...</span>
             </div>
           ) : (
-            insightsText
+            <MarkdownRenderer content={insightsText} />
           )}
         </div>
       </div>
